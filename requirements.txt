@@ -1,0 +1,7 @@
+pandas
+duckdb
+fastapi
+uvicorn
+streamlit
+pydantic
+openpyxl
