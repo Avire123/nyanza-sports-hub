@@ -1,0 +1,27 @@
+[theme]
+base = "dark"
+
+# Tech-savvy black & purple palette
+primaryColor = "#7C3AED"
+backgroundColor = "#09090B"
+secondaryBackgroundColor = "#14141B"
+textColor = "#F4F4F5"
+linkColor = "#C084FC"
+borderColor = "#2E2440"
+codeBackgroundColor = "#181424"
+codeTextColor = "#D8B4FE"
+
+# Dataframe styling
+dataframeBorderColor = "#2E2440"
+dataframeHeaderBackgroundColor = "#1A1426"
+dataframeHeaderTextColor = "#E9D5FF"
+
+# Chart palette
+chartCategoricalColors = ["#8B5CF6", "#C084FC", "#22D3EE", "#34D399", "#F472B6", "#FBBF24", "#94A3B8"]
+
+# Typography & shape
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true

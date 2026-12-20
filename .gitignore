@@ -4,5 +4,6 @@ __pycache__/
 db/*.db
 db/*.duckdb
 data/raw/*.csv
-data/processed/*.csv
+data/processed/
+data/backups/
 .env

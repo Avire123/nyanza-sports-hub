@@ -7,7 +7,7 @@ DB_PATH = Path("db/nyanza_sports.db")
 EXPORT_DIR = Path("data/processed/daily")
 
 
-def run_daily_close() -> None:
+def run_daily_close() -> dict:
     today = datetime.now().strftime("%Y-%m-%d")
     out_dir = EXPORT_DIR / today
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -61,6 +61,25 @@ def run_daily_close() -> None:
         print(f"[ALERT] {len(open_sessions)} cash session(s) are still OPEN.")
     else:
         print("[OK] All cash sessions are closed.")
+
+    missing_ref_count = 0
+    if not sales_df.empty:
+        missing_ref_count = int(
+            len(
+                sales_df[
+                    (sales_df["method"] == "MPESA")
+                    & (sales_df["mpesa_ref"].isna() | (sales_df["mpesa_ref"].astype(str).str.strip() == ""))
+                ]
+            )
+        )
+
+    return {
+        "date": today,
+        "out_dir": str(out_dir),
+        "sales_count": int(len(sales_df)),
+        "missing_mpesa_refs": missing_ref_count,
+        "open_sessions": int(len(open_sessions)),
+    }
 
 
 if __name__ == "__main__":
